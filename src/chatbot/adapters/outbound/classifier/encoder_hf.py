@@ -33,6 +33,13 @@ LABEL_TO_EMOTION: dict[str, Emotion] = {
     "others": Emotion.NEUTRAL,
     "other": Emotion.NEUTRAL,
     "neutral": Emotion.NEUTRAL,
+    # Etiquetas en español del modelo ajustado. `LABEL_n` no se mapea: el orden no se adivina.
+    "alegria": Emotion.ALEGRIA,
+    "tristeza": Emotion.TRISTEZA,
+    "miedo": Emotion.MIEDO,
+    "ira": Emotion.IRA,
+    "asco": Emotion.ASCO,
+    "sorpresa": Emotion.SORPRESA,
 }
 
 InferFn = Callable[[str], Sequence[float]]

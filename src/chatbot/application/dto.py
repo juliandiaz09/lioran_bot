@@ -45,15 +45,18 @@ class ResponseTemplates:
     crisis: str
     crisis_sin_contactos: str
     segura: str
+    crisis_violencia: str
+    positiva: str
     #: Versión de cada plantilla (para auditoría), p. ej. {"crisis": "0.1.0-borrador"}.
     versiones: dict[str, str] = field(default_factory=dict)
 
     MARCADOR_CONTACTOS = "{contactos}"
 
-    def render_crisis(self, textos_contacto: Sequence[str]) -> str:
+    def render_crisis(self, textos_contacto: Sequence[str], *, violencia: bool = False) -> str:
         """Plantilla de crisis con los contactos del catálogo; sin contactos, el texto de respaldo."""
         contactos = "\n".join(textos_contacto) if textos_contacto else self.crisis_sin_contactos
-        return self.crisis.replace(self.MARCADOR_CONTACTOS, contactos)
+        plantilla = self.crisis_violencia if violencia else self.crisis
+        return plantilla.replace(self.MARCADOR_CONTACTOS, contactos)
 
 
 # --------------------------------------------------------------------------- crisis (seguimiento humano)

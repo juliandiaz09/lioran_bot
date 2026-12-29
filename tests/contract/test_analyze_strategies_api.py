@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import dataclasses
 import logging
+import re
 import time
 from typing import Any
 
@@ -175,7 +176,7 @@ def test_crisis_sin_catalogo_institucional_no_inventa_digitos():
     )
     r = _cliente(sin).post("/v1/analyze", json=CRISIS, headers=LLAVE)
     d = r.json()
-    assert d["es_crisis"] is True and not any(ch.isdigit() for ch in d["respuesta"]) and d["fuentes"] == []
+    assert d["es_crisis"] is True and re.findall(r"\d+", d["respuesta"]) == ["123"] and d["fuentes"] == []
 
 
 # ----------------------------------------------------------------------------- resiliencia

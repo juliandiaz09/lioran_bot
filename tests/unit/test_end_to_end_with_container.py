@@ -11,7 +11,7 @@ from chatbot.config.settings import AppEnv, Settings
 async def test_flujo_completo_con_adaptadores_falsos():
     c = build_container(Settings(_env_file=None, app_env=AppEnv.TEST, service_api_key=SecretStr("k")))
     await c.ingest_documents.execute(IngestCommand(tuple(seed_documents())))
-    assert len(await c.list_strategies.execute()) == 5
+    assert len(await c.list_strategies.execute()) == 6
 
     r = await c.analyze.execute(
         AnalyzeCommand("c1", "u-1", "Tengo mucho miedo, mañana es el parcial", "tr-1")

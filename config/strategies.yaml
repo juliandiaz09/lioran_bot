@@ -1,7 +1,7 @@
 # Catálogo de estrategias de regulación emocional (versionado).
 # BORRADOR: contenido de ejemplo sin revisión clínica; debe validarlo psicología / Bienestar Universitario.
 # Los ids deben coincidir con `estrategia_id` de los documentos de técnica del RAG y con el bandido (Fase 6).
-version: "0.1.0-borrador"
+version: "0.2.0-borrador"
 estrategias:
   - id: respiracion_4_6
     nombre: "Respiración 4-6"
@@ -28,3 +28,9 @@ estrategias:
     tipo: planificacion
     emociones_objetivo: [miedo, ira, neutral]
     descripcion: "Dividir la tarea en pasos de 25 minutos."
+  # BORRADOR, PENDIENTE de aprobación por psicología / Bienestar.
+  - id: registro_momentos_positivos
+    nombre: "Registrar lo que salió bien"
+    tipo: validacion_emocional
+    emociones_objetivo: [alegria]
+    descripcion: "Anotar qué salió bien y qué ayudó a que pasara."

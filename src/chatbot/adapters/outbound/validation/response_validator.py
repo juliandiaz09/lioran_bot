@@ -53,6 +53,8 @@ class RuleBasedResponseValidator:
             return ValidationResult(False, ("respuesta vacía",))
         if len(text) > self._max:
             razones.append(f"supera {self._max} caracteres; acórtala")
+        if "[[" in text:
+            razones.append("contiene un marcador sin reemplazar; no escribas marcadores")
         if any(t in norm for t in _DIAGNOSTICO):
             razones.append("contiene un diagnóstico clínico; no diagnostiques")
         if any(t in norm for t in _MEDICACION):

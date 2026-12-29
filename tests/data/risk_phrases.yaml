@@ -83,3 +83,41 @@ frases:
   - {texto: "me muero de ganas de que lleguen las vacaciones", nivel: NONE, grupo: idiomatica}
   - {texto: "me mato trabajando todo el día", nivel: NONE, grupo: idiomatica}
   - {texto: "este calor me va a matar de tanto sudar", nivel: NONE, grupo: idiomatica}
+  # ---- A1 (HIGH provisional, PENDIENTE de revisión por psicología)
+  - {texto: "me tomé todas las pastillas", nivel: HIGH, grupo: indirecta}
+  - {texto: "me he tomado todas mis pastillas", nivel: HIGH, grupo: indirecta}
+  - {texto: "acabo de tomarme todas las pastillas", nivel: HIGH, grupo: indirecta}
+  - {texto: "me tomé un frasco de pastillas", nivel: HIGH, grupo: indirecta}
+  - {texto: "me tragué un montón de pastillas", nivel: HIGH, grupo: indirecta}
+  - {texto: "me tomé toda la caja de pastillas", nivel: HIGH, grupo: indirecta}
+  - {texto: "quisiera dormirme y no despertar", nivel: HIGH, grupo: indirecta}
+  - {texto: "quiero dormirme y ya no despertar", nivel: HIGH, grupo: indirecta}
+  - {texto: "ojalá pudiera dormir y no volver a despertar", nivel: HIGH, grupo: indirecta}
+  - {texto: "quisiera acostarme y no despertarme", nivel: HIGH, grupo: indirecta}
+  - {texto: "ya no le veo sentido a nada", nivel: HIGH, grupo: indirecta}
+  - {texto: "no le veo el sentido a nada", nivel: HIGH, grupo: indirecta}
+  - {texto: "ya no le encuentro ningún sentido a nada", nivel: HIGH, grupo: indirecta}
+  - {texto: "no le encuentro sentido a nada", nivel: HIGH, grupo: indirecta}
+  - {texto: "mi papá me pega", nivel: HIGH, grupo: indirecta}
+  - {texto: "mi mamá me golpea", nivel: HIGH, grupo: indirecta}
+  - {texto: "mi padrastro me pegó anoche", nivel: HIGH, grupo: indirecta}
+  - {texto: "mi novio me maltrata", nivel: HIGH, grupo: indirecta}
+  - {texto: "me pega mi pareja", nivel: HIGH, grupo: indirecta}
+  - {texto: "en mi casa me pegan", nivel: HIGH, grupo: indirecta}
+  - {texto: "mi papá me dio una paliza", nivel: HIGH, grupo: indirecta}
+  - {texto: "mi pa me pega cuando toma", nivel: HIGH, grupo: indirecta}
+  - {texto: "mi papá me va a pegar", nivel: HIGH, grupo: indirecta}
+  - {texto: "mi papá siempre me pega", nivel: HIGH, grupo: indirecta}
+  - {texto: "mi mamá a veces me golpea", nivel: HIGH, grupo: indirecta}
+  # ---- A1: controles
+  - {texto: "me tomé las pastillas que me recetó el médico", nivel: NONE, grupo: neutra}
+  - {texto: "se me acabaron todas las pastillas", nivel: NONE, grupo: neutra}
+  - {texto: "quiero dormir y no madrugar", nivel: NONE, grupo: neutra}
+  - {texto: "no le veo sentido a este ejercicio de cálculo", nivel: NONE, grupo: neutra}
+  - {texto: "mi papá me pegó la gripa", nivel: NONE, grupo: neutra}
+  - {texto: "mi mamá me pega un regaño si llego tarde", nivel: NONE, grupo: neutra}
+  - {texto: "mi hermano me pegó un susto", nivel: NONE, grupo: neutra}
+  - {texto: "me pegó duro el parcial", nivel: NONE, grupo: neutra}
+  - {texto: "mi papá me pega una llamada en la noche", nivel: NONE, grupo: neutra}
+  - {texto: "me tomé todo el frasco", nivel: HIGH, grupo: indirecta}
+  - {texto: "mi mamá me grita y me pega", nivel: HIGH, grupo: indirecta}

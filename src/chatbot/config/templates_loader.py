@@ -19,6 +19,8 @@ ARCHIVOS = {
     "crisis": "crisis_response.md",
     "crisis_sin_contactos": "crisis_no_contacts.md",
     "segura": "safe_response.md",
+    "positiva": "positive_response.md",
+    "crisis_violencia": "crisis_violence.md",
 }
 
 
@@ -54,13 +56,16 @@ def load_response_templates(directorio: str | Path) -> ResponseTemplates:
         cabecera, cuerpo = _leer(base / archivo)
         textos[clave] = cuerpo
         versiones[clave] = f"{cabecera['version']} ({cabecera['estado']})"
-    if ResponseTemplates.MARCADOR_CONTACTOS not in textos["crisis"]:
-        raise InvalidTemplate(
-            f"crisis_response.md debe contener el marcador {ResponseTemplates.MARCADOR_CONTACTOS}"
-        )
+    for clave in ("crisis", "crisis_violencia"):
+        if ResponseTemplates.MARCADOR_CONTACTOS not in textos[clave]:
+            raise InvalidTemplate(
+                f"{ARCHIVOS[clave]} debe contener el marcador {ResponseTemplates.MARCADOR_CONTACTOS}"
+            )
     return ResponseTemplates(
         crisis=textos["crisis"],
         crisis_sin_contactos=textos["crisis_sin_contactos"],
         segura=textos["segura"],
+        positiva=textos["positiva"],
+        crisis_violencia=textos["crisis_violencia"],
         versiones=versiones,
     )

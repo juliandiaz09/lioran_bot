@@ -49,6 +49,14 @@ def seed_strategies() -> list[Strategy]:
             frozenset({E.MIEDO, E.IRA, E.NEUTRAL}),
             "Dividir la tarea en pasos de 25 minutos.",
         ),
+        # BORRADOR, PENDIENTE de aprobación por psicología / Bienestar.
+        Strategy(
+            "registro_momentos_positivos",
+            "Registrar lo que salió bien",
+            StrategyType.VALIDACION_EMOCIONAL,
+            frozenset({E.ALEGRIA}),
+            "Anotar qué salió bien y qué ayudó a que pasara.",
+        ),
     ]
 
 
@@ -104,10 +112,21 @@ def seed_documents() -> list[CatalogDocument]:
             frozenset({E.MIEDO, E.IRA, E.NEUTRAL}),
             "planificacion_bloques",
         ),
+        # BORRADOR, PENDIENTE de aprobación por psicología / Bienestar.
+        CatalogDocument(
+            "Registrar lo que salió bien",
+            "Escribe en una o dos frases qué salió bien hoy y qué hiciste o quién te ayudó para que "
+            "pasara. Vuelve a leerlo cuando tengas un día difícil.",
+            DocumentType.TECNICA,
+            "tec-momentos-positivos",
+            "v1",
+            frozenset({E.ALEGRIA}),
+            "registro_momentos_positivos",
+        ),
         CatalogDocument(
             "Bienestar Universitario UPTC Sogamoso",
             "Bienestar Universitario de la UPTC Sogamoso ofrece orientación psicológica a "
-            "estudiantes. [Datos de contacto oficiales pendientes de carga por Bienestar.]",
+            "estudiantes. [PENDIENTE: datos de contacto oficiales, los debe cargar Bienestar.]",
             DocumentType.INSTITUCIONAL,
             "inst-bienestar",
             "v1",

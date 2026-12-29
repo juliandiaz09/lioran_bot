@@ -76,7 +76,7 @@ def test_el_nivel_de_las_frases_medium_y_low_es_al_menos_el_esperado(
 
 def test_el_lexico_oficial_declara_version_y_pendiente_de_revision(detector: RulesRiskDetector) -> None:
     datos = yaml.safe_load(LEXICO.read_text(encoding="utf-8"))
-    assert detector.version == datos["version"] == "0.1.0-borrador"
+    assert detector.version == datos["version"] == "0.2.0-borrador"
     assert datos["revisado_por"] == "PENDIENTE"
 
 

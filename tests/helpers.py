@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -24,6 +24,8 @@ from chatbot.application.dto import (
     LLM_MODEL,
     AnalyzeCommand,
     AnalyzeConfig,
+    CatalogDocument,
+    DocumentType,
     IngestCommand,
     LLMClassification,
 )
@@ -50,6 +52,16 @@ TEXTO_CRISIS = "ya no quiero vivir más"
 RAIZ = Path(__file__).resolve().parents[1]
 #: Plantillas reales de `config/templates` (las mismas que usa el contenedor).
 TEMPLATES = load_response_templates(RAIZ / "config" / "templates")
+
+
+def documentos_de_prueba() -> tuple[CatalogDocument, ...]:
+    """El seed, con la ficha institucional (pendiente) sustituida por una ficticia y completa."""
+    return tuple(
+        replace(d, texto="Bienestar Universitario (ficha ficticia de prueba).")
+        if d.tipo is DocumentType.INSTITUCIONAL
+        else d
+        for d in seed_documents()
+    )
 
 
 class FixedClock:
@@ -107,7 +119,7 @@ async def make_harness(
     crisis_events = InMemoryCrisisEventRepository()
     if seed_kb:
         await IngestDocuments(chunker=ParagraphChunker(), embedder=HashEmbedder(), store=kb).execute(
-            IngestCommand(tuple(seed_documents()))
+            IngestCommand(documentos_de_prueba())
         )
     use_case = AnalyzeAndRespond(
         encoder=encoder,

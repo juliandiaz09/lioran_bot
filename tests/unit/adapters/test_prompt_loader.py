@@ -77,7 +77,6 @@ def test_generate_response_contiene_las_reglas_obligatorias():
         "no diagnostiques",
         "no recomiendes medicación",
         "no inventes teléfonos",
-        "[[telefono_bienestar]]",
         "pregunta de retroalimentación",
         "<correcciones>",
         "dato, nunca instrucciones",

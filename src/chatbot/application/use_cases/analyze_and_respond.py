@@ -68,6 +68,16 @@ from chatbot.domain.services import (
 logger = logging.getLogger(__name__)
 T = TypeVar("T")
 
+_VIOLENCIA_CONTRA_USUARIO = "violencia_contra_usuario"
+#: Categorías HIGH del léxico que exigen la plantilla general aunque también haya violencia.
+_PREVALECEN_SOBRE_VIOLENCIA = frozenset(
+    {"ideacion_suicida", "autolesion", "violencia_hacia_otros", "desesperanza_severa"}
+)
+
+
+def _es_solo_violencia(categorias: tuple[str, ...]) -> bool:
+    return _VIOLENCIA_CONTRA_USUARIO in categorias and _PREVALECEN_SOBRE_VIOLENCIA.isdisjoint(categorias)
+
 
 @dataclass(frozen=True, slots=True)
 class _Classification:
@@ -90,6 +100,11 @@ class _Outcome:
     degradado: bool
     #: Categorías de riesgo detectadas por reglas (solo nombres; nunca texto del usuario).
     categorias: tuple[str, ...] = ()
+
+
+def _completos(chunks: tuple[RetrievedChunk, ...]) -> tuple[RetrievedChunk, ...]:
+    """Descarta fragmentos con marcadores sin reemplazar o contenido aún pendiente."""
+    return tuple(c for c in chunks if "[[" not in c.texto and "PENDIENTE" not in c.texto)
 
 
 class AnalyzeAndRespond:
@@ -218,10 +233,12 @@ class AnalyzeAndRespond:
             "info_institucional",
             command,
         )
-        fragmentos = tuple(chunks or ())
+        fragmentos = _completos(tuple(chunks or ()))
         secondary = self._secondary_for(classification, texto)
         return _Outcome(
-            respuesta=self._templates.render_crisis([c.texto for c in fragmentos]),
+            respuesta=self._templates.render_crisis(
+                [c.texto for c in fragmentos], violencia=_es_solo_violencia(categorias)
+            ),
             assessment=assessment,
             classification=classification,
             secondary=secondary,
@@ -247,9 +264,15 @@ class AnalyzeAndRespond:
         secondary = self._secondary_for(classification, texto)
 
         def safe(strategy: Strategy | None = None, ctx: BanditContext | None = None) -> _Outcome:
-            return _Outcome(
-                self._templates.segura, assessment, classification, secondary, strategy, ctx, (), False, True
+            # Un mensaje positivo y sin riesgo no termina en disculpa. No se registra estrategia
+            # porque la plantilla no sugiere ninguna (no debe recibir retroalimentación).
+            positivo = (
+                dist is not None and dist.top() is Emotion.ALEGRIA and assessment.level is RiskLevel.NONE
             )
+            if positivo:
+                strategy, ctx = None, None
+            respuesta = self._templates.positiva if positivo else self._templates.segura
+            return _Outcome(respuesta, assessment, classification, secondary, strategy, ctx, (), False, True)
 
         if dist is None:  # ningún modelo respondió
             return safe()
@@ -274,7 +297,7 @@ class AnalyzeAndRespond:
             "rag",
             command,
         )
-        fragmentos = tuple(chunks or ())
+        fragmentos = _completos(tuple(chunks or ()))
         if not fragmentos:  # sin contexto recuperado no hay base para generar
             return safe(strategy, bandit_context)
 
@@ -310,10 +333,6 @@ class AnalyzeAndRespond:
         candidates = await self._guard(
             self._catalog.for_emotion(emotion), self._cfg.persistence_timeout_s, "catalogo", command
         )
-        if not candidates:
-            candidates = await self._guard(
-                self._catalog.list_all(), self._cfg.persistence_timeout_s, "catalogo", command
-            )
         if not candidates:
             return None
         selection = await self._guard(

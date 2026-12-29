@@ -1,3 +1,4 @@
+import re
 import time
 
 from chatbot.adapters.outbound.llm.llm_fake import FakeLLM
@@ -37,7 +38,7 @@ async def test_crisis_sin_catalogo_no_inventa_telefonos():
     h = await make_harness(seed_kb=False)
     r = await h.use_case.execute(command(TEXTO_CRISIS))
     assert r.es_crisis and TEMPLATES.crisis_sin_contactos in r.respuesta
-    assert not any(ch.isdigit() for ch in r.respuesta)
+    assert re.findall(r"\d+", r.respuesta) == ["123"]  # solo emergencias
 
 
 async def test_crisis_con_catalogo_caido_sigue_respondiendo():

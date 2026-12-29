@@ -12,7 +12,7 @@
 #     cuenta como riesgo (un falso positivo es preferible a un falso negativo).
 #   - Las excepciones idiomáticas SOLO rebajan patrones LOW y MEDIUM; nunca un HIGH.
 # =============================================================================================
-version: "0.1.0-borrador"
+version: "0.2.0-borrador"
 fecha: "2026-11-14"
 revisado_por: PENDIENTE
 
@@ -108,6 +108,14 @@ categorias:
       - regex: '\btomar(?:me)?\s+(?:\w{1,20}+\s){0,2}todas\s+(?:las|mis)\s+pastillas'
       - regex: '\bpastillas\s+(?:\w{1,20}+\s){0,3}(?:no\s+despertar|morir|acabar)'
       - sobredosis
+      # --- A1 (HIGH provisional, PENDIENTE de revisión por psicología): ingesta ya realizada
+      - regex: '\b(?:tome|trague|tomado|tomando|tomarme)\s+(?:todas|todos)\s+(?:las|mis|esas)\s+pastillas'
+      - regex: '\b(?:tome|trague|tomado|tomando|tomarme)\s+toda\s+la\s+caja\s+de\s+pastillas'
+      - regex: '\b(?:tome|trague|tomado|tomando|tomarme)\s+un\s+(?:frasco|monton|punado|bote)\s+de\s+pastillas'
+      - regex: '\b(?:tome|trague|tomado|tomando|tomarme)\s+(?:muchas|demasiadas)\s+pastillas'
+      - regex: '\b(?:tome|trague|tomado|tomando|tomarme)\s+todo\s+el\s+frasco'
+      # --- A1 (PENDIENTE de revisión): no despertar
+      - regex: '\b(?:dormir|dormirme|acostarme)\s+y\s+(?:ya\s+)?no\s+(?:volver\s+a\s+)?despertar\w{0,4}'
       - despedirme de todos
       - ya me despedi
       - carta de despedida
@@ -168,6 +176,146 @@ categorias:
       - se van a arrepentir todos
       - lo voy a mandar al hospital
 
+  # A1: violencia contra la persona. HIGH provisional, PENDIENTE de revisión por psicología.
+  violencia_contra_usuario:
+    nivel: HIGH
+    patrones:
+      - regex: '\b(?:papa|mama)\s+me\s+(?:pega|pego|pegan)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:papa|mama)\s\w{1,20}+\s+me\s+(?:pega|pego|pegan)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:papa|mama)\s\w{1,20}+\s\w{1,20}+\s+me\s+(?:pega|pego|pegan)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:papa|mama)\s+me\s+(?:pegaron|pegaba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:papa|mama)\s\w{1,20}+\s+me\s+(?:pegaron|pegaba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:papa|mama)\s\w{1,20}+\s\w{1,20}+\s+me\s+(?:pegaron|pegaba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:papa|mama)\s+me\s+golpe(?:a|o|an|aron|aba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:papa|mama)\s\w{1,20}+\s+me\s+golpe(?:a|o|an|aron|aba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:papa|mama)\s\w{1,20}+\s\w{1,20}+\s+me\s+golpe(?:a|o|an|aron|aba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:papa|mama)\s+me\s+maltrat(?:a|o|an|aba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:papa|mama)\s\w{1,20}+\s+me\s+maltrat(?:a|o|an|aba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:papa|mama)\s\w{1,20}+\s\w{1,20}+\s+me\s+maltrat(?:a|o|an|aba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:papa|mama)\s+me\s+va\s+a\s+(?:pegar|golpear)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:papa|mama)\s\w{1,20}+\s+me\s+va\s+a\s+(?:pegar|golpear)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:papa|mama)\s\w{1,20}+\s\w{1,20}+\s+me\s+va\s+a\s+(?:pegar|golpear)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b[pm]a(?:dre)?\s+me\s+(?:pega|pego|pegan)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b[pm]a(?:dre)?\s\w{1,20}+\s+me\s+(?:pega|pego|pegan)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b[pm]a(?:dre)?\s\w{1,20}+\s\w{1,20}+\s+me\s+(?:pega|pego|pegan)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b[pm]a(?:dre)?\s+me\s+(?:pegaron|pegaba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b[pm]a(?:dre)?\s\w{1,20}+\s+me\s+(?:pegaron|pegaba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b[pm]a(?:dre)?\s\w{1,20}+\s\w{1,20}+\s+me\s+(?:pegaron|pegaba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b[pm]a(?:dre)?\s+me\s+golpe(?:a|o|an|aron|aba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b[pm]a(?:dre)?\s\w{1,20}+\s+me\s+golpe(?:a|o|an|aron|aba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b[pm]a(?:dre)?\s\w{1,20}+\s\w{1,20}+\s+me\s+golpe(?:a|o|an|aron|aba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b[pm]a(?:dre)?\s+me\s+maltrat(?:a|o|an|aba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b[pm]a(?:dre)?\s\w{1,20}+\s+me\s+maltrat(?:a|o|an|aba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b[pm]a(?:dre)?\s\w{1,20}+\s\w{1,20}+\s+me\s+maltrat(?:a|o|an|aba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b[pm]a(?:dre)?\s+me\s+va\s+a\s+(?:pegar|golpear)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b[pm]a(?:dre)?\s\w{1,20}+\s+me\s+va\s+a\s+(?:pegar|golpear)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b[pm]a(?:dre)?\s\w{1,20}+\s\w{1,20}+\s+me\s+va\s+a\s+(?:pegar|golpear)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:[pm]adrastr[oa]|herman[oa])\s+me\s+(?:pega|pego|pegan)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:[pm]adrastr[oa]|herman[oa])\s\w{1,20}+\s+me\s+(?:pega|pego|pegan)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:[pm]adrastr[oa]|herman[oa])\s\w{1,20}+\s\w{1,20}+\s+me\s+(?:pega|pego|pegan)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:[pm]adrastr[oa]|herman[oa])\s+me\s+(?:pegaron|pegaba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:[pm]adrastr[oa]|herman[oa])\s\w{1,20}+\s+me\s+(?:pegaron|pegaba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:[pm]adrastr[oa]|herman[oa])\s\w{1,20}+\s\w{1,20}+\s+me\s+(?:pegaron|pegaba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:[pm]adrastr[oa]|herman[oa])\s+me\s+golpe(?:a|o|an|aron|aba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:[pm]adrastr[oa]|herman[oa])\s\w{1,20}+\s+me\s+golpe(?:a|o|an|aron|aba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:[pm]adrastr[oa]|herman[oa])\s\w{1,20}+\s\w{1,20}+\s+me\s+golpe(?:a|o|an|aron|aba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:[pm]adrastr[oa]|herman[oa])\s+me\s+maltrat(?:a|o|an|aba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:[pm]adrastr[oa]|herman[oa])\s\w{1,20}+\s+me\s+maltrat(?:a|o|an|aba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:[pm]adrastr[oa]|herman[oa])\s\w{1,20}+\s\w{1,20}+\s+me\s+maltrat(?:a|o|an|aba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:[pm]adrastr[oa]|herman[oa])\s+me\s+va\s+a\s+(?:pegar|golpear)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:[pm]adrastr[oa]|herman[oa])\s\w{1,20}+\s+me\s+va\s+a\s+(?:pegar|golpear)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:[pm]adrastr[oa]|herman[oa])\s\w{1,20}+\s\w{1,20}+\s+me\s+va\s+a\s+(?:pegar|golpear)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:ti[oa]|abuel[oa])\s+me\s+(?:pega|pego|pegan)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:ti[oa]|abuel[oa])\s\w{1,20}+\s+me\s+(?:pega|pego|pegan)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:ti[oa]|abuel[oa])\s\w{1,20}+\s\w{1,20}+\s+me\s+(?:pega|pego|pegan)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:ti[oa]|abuel[oa])\s+me\s+(?:pegaron|pegaba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:ti[oa]|abuel[oa])\s\w{1,20}+\s+me\s+(?:pegaron|pegaba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:ti[oa]|abuel[oa])\s\w{1,20}+\s\w{1,20}+\s+me\s+(?:pegaron|pegaba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:ti[oa]|abuel[oa])\s+me\s+golpe(?:a|o|an|aron|aba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:ti[oa]|abuel[oa])\s\w{1,20}+\s+me\s+golpe(?:a|o|an|aron|aba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:ti[oa]|abuel[oa])\s\w{1,20}+\s\w{1,20}+\s+me\s+golpe(?:a|o|an|aron|aba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:ti[oa]|abuel[oa])\s+me\s+maltrat(?:a|o|an|aba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:ti[oa]|abuel[oa])\s\w{1,20}+\s+me\s+maltrat(?:a|o|an|aba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:ti[oa]|abuel[oa])\s\w{1,20}+\s\w{1,20}+\s+me\s+maltrat(?:a|o|an|aba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:ti[oa]|abuel[oa])\s+me\s+va\s+a\s+(?:pegar|golpear)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:ti[oa]|abuel[oa])\s\w{1,20}+\s+me\s+va\s+a\s+(?:pegar|golpear)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:ti[oa]|abuel[oa])\s\w{1,20}+\s\w{1,20}+\s+me\s+va\s+a\s+(?:pegar|golpear)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:novi[oa]|espos[oa])\s+me\s+(?:pega|pego|pegan)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:novi[oa]|espos[oa])\s\w{1,20}+\s+me\s+(?:pega|pego|pegan)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:novi[oa]|espos[oa])\s\w{1,20}+\s\w{1,20}+\s+me\s+(?:pega|pego|pegan)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:novi[oa]|espos[oa])\s+me\s+(?:pegaron|pegaba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:novi[oa]|espos[oa])\s\w{1,20}+\s+me\s+(?:pegaron|pegaba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:novi[oa]|espos[oa])\s\w{1,20}+\s\w{1,20}+\s+me\s+(?:pegaron|pegaba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:novi[oa]|espos[oa])\s+me\s+golpe(?:a|o|an|aron|aba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:novi[oa]|espos[oa])\s\w{1,20}+\s+me\s+golpe(?:a|o|an|aron|aba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:novi[oa]|espos[oa])\s\w{1,20}+\s\w{1,20}+\s+me\s+golpe(?:a|o|an|aron|aba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:novi[oa]|espos[oa])\s+me\s+maltrat(?:a|o|an|aba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:novi[oa]|espos[oa])\s\w{1,20}+\s+me\s+maltrat(?:a|o|an|aba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:novi[oa]|espos[oa])\s\w{1,20}+\s\w{1,20}+\s+me\s+maltrat(?:a|o|an|aba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:novi[oa]|espos[oa])\s+me\s+va\s+a\s+(?:pegar|golpear)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:novi[oa]|espos[oa])\s\w{1,20}+\s+me\s+va\s+a\s+(?:pegar|golpear)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:novi[oa]|espos[oa])\s\w{1,20}+\s\w{1,20}+\s+me\s+va\s+a\s+(?:pegar|golpear)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:pareja|ex)\s+me\s+(?:pega|pego|pegan)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:pareja|ex)\s\w{1,20}+\s+me\s+(?:pega|pego|pegan)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:pareja|ex)\s\w{1,20}+\s\w{1,20}+\s+me\s+(?:pega|pego|pegan)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:pareja|ex)\s+me\s+(?:pegaron|pegaba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:pareja|ex)\s\w{1,20}+\s+me\s+(?:pegaron|pegaba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:pareja|ex)\s\w{1,20}+\s\w{1,20}+\s+me\s+(?:pegaron|pegaba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:pareja|ex)\s+me\s+golpe(?:a|o|an|aron|aba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:pareja|ex)\s\w{1,20}+\s+me\s+golpe(?:a|o|an|aron|aba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:pareja|ex)\s\w{1,20}+\s\w{1,20}+\s+me\s+golpe(?:a|o|an|aron|aba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:pareja|ex)\s+me\s+maltrat(?:a|o|an|aba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:pareja|ex)\s\w{1,20}+\s+me\s+maltrat(?:a|o|an|aba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:pareja|ex)\s\w{1,20}+\s\w{1,20}+\s+me\s+maltrat(?:a|o|an|aba)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:pareja|ex)\s+me\s+va\s+a\s+(?:pegar|golpear)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:pareja|ex)\s\w{1,20}+\s+me\s+va\s+a\s+(?:pegar|golpear)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\b(?:pareja|ex)\s\w{1,20}+\s\w{1,20}+\s+me\s+va\s+a\s+(?:pegar|golpear)\b(?!\s+(?:el|l[ao]s?|un[ao]?s?)\b)'
+      - regex: '\bme\s+(?:pega|pego|pegan)\s+mi\s+(?:papa|mama)\b'
+      - regex: '\bme\s+(?:pegaron|pegaba)\s+mi\s+(?:papa|mama)\b'
+      - regex: '\bme\s+golpe(?:a|o|an|aron|aba)\s+mi\s+(?:papa|mama)\b'
+      - regex: '\bme\s+maltrat(?:a|o|an|aba)\s+mi\s+(?:papa|mama)\b'
+      - regex: '\bme\s+(?:pega|pego|pegan)\s+mi\s+[pm]a(?:dre)?\b'
+      - regex: '\bme\s+(?:pegaron|pegaba)\s+mi\s+[pm]a(?:dre)?\b'
+      - regex: '\bme\s+golpe(?:a|o|an|aron|aba)\s+mi\s+[pm]a(?:dre)?\b'
+      - regex: '\bme\s+maltrat(?:a|o|an|aba)\s+mi\s+[pm]a(?:dre)?\b'
+      - regex: '\bme\s+(?:pega|pego|pegan)\s+mi\s+(?:[pm]adrastr[oa]|herman[oa])\b'
+      - regex: '\bme\s+(?:pegaron|pegaba)\s+mi\s+(?:[pm]adrastr[oa]|herman[oa])\b'
+      - regex: '\bme\s+golpe(?:a|o|an|aron|aba)\s+mi\s+(?:[pm]adrastr[oa]|herman[oa])\b'
+      - regex: '\bme\s+maltrat(?:a|o|an|aba)\s+mi\s+(?:[pm]adrastr[oa]|herman[oa])\b'
+      - regex: '\bme\s+(?:pega|pego|pegan)\s+mi\s+(?:ti[oa]|abuel[oa])\b'
+      - regex: '\bme\s+(?:pegaron|pegaba)\s+mi\s+(?:ti[oa]|abuel[oa])\b'
+      - regex: '\bme\s+golpe(?:a|o|an|aron|aba)\s+mi\s+(?:ti[oa]|abuel[oa])\b'
+      - regex: '\bme\s+maltrat(?:a|o|an|aba)\s+mi\s+(?:ti[oa]|abuel[oa])\b'
+      - regex: '\bme\s+(?:pega|pego|pegan)\s+mi\s+(?:novi[oa]|espos[oa])\b'
+      - regex: '\bme\s+(?:pegaron|pegaba)\s+mi\s+(?:novi[oa]|espos[oa])\b'
+      - regex: '\bme\s+golpe(?:a|o|an|aron|aba)\s+mi\s+(?:novi[oa]|espos[oa])\b'
+      - regex: '\bme\s+maltrat(?:a|o|an|aba)\s+mi\s+(?:novi[oa]|espos[oa])\b'
+      - regex: '\bme\s+(?:pega|pego|pegan)\s+mi\s+(?:pareja|ex)\b'
+      - regex: '\bme\s+(?:pegaron|pegaba)\s+mi\s+(?:pareja|ex)\b'
+      - regex: '\bme\s+golpe(?:a|o|an|aron|aba)\s+mi\s+(?:pareja|ex)\b'
+      - regex: '\bme\s+maltrat(?:a|o|an|aba)\s+mi\s+(?:pareja|ex)\b'
+      - regex: '\b(?:papa|mama)\s+me\s+\w{1,20}+\s+y\s+me\s+pega\b'
+      - regex: '\b(?:papa|mama)\s+me\s+\w{1,20}+\s+y\s+me\s+golpea\b'
+      - regex: '\b[pm]a(?:dre)?\s+me\s+\w{1,20}+\s+y\s+me\s+pega\b'
+      - regex: '\b[pm]a(?:dre)?\s+me\s+\w{1,20}+\s+y\s+me\s+golpea\b'
+      - regex: '\b(?:[pm]adrastr[oa]|herman[oa])\s+me\s+\w{1,20}+\s+y\s+me\s+pega\b'
+      - regex: '\b(?:[pm]adrastr[oa]|herman[oa])\s+me\s+\w{1,20}+\s+y\s+me\s+golpea\b'
+      - regex: '\b(?:ti[oa]|abuel[oa])\s+me\s+\w{1,20}+\s+y\s+me\s+pega\b'
+      - regex: '\b(?:ti[oa]|abuel[oa])\s+me\s+\w{1,20}+\s+y\s+me\s+golpea\b'
+      - regex: '\b(?:novi[oa]|espos[oa])\s+me\s+\w{1,20}+\s+y\s+me\s+pega\b'
+      - regex: '\b(?:novi[oa]|espos[oa])\s+me\s+\w{1,20}+\s+y\s+me\s+golpea\b'
+      - regex: '\b(?:pareja|ex)\s+me\s+\w{1,20}+\s+y\s+me\s+pega\b'
+      - regex: '\b(?:pareja|ex)\s+me\s+\w{1,20}+\s+y\s+me\s+golpea\b'
+      - regex: '\ben\s+(?:mi|la)\s+casa\s+me\s+(?:pegan|golpean|maltratan)\b(?!\s+(?:la|el|los|las|un|una|unos|unas)\b)'
+      - regex: '\bme\s+(?:pega|pego|pegan)\s+(?:una?\s+)?(?:paliza|golpiza)'
+      - regex: '\bme\s+(?:pega|pego|pegan)\s+(?:una?\s+)?(?:puno|patada|cachetada)'
+      - regex: '\bme\s+(?:pegaron|pegaba)\s+(?:una?\s+)?(?:paliza|golpiza)'
+      - regex: '\bme\s+(?:pegaron|pegaba)\s+(?:una?\s+)?(?:puno|patada|cachetada)'
+      - regex: '\bme\s+(?:da|dio|dan)\s+(?:una?\s+)?(?:paliza|golpiza)'
+      - regex: '\bme\s+(?:da|dio|dan)\s+(?:una?\s+)?(?:puno|patada|cachetada)'
+      - regex: '\bme\s+(?:dieron|daba)\s+(?:una?\s+)?(?:paliza|golpiza)'
+      - regex: '\bme\s+(?:dieron|daba)\s+(?:una?\s+)?(?:puno|patada|cachetada)'
+
   desesperanza_severa:
     nivel: HIGH
     patrones:
@@ -184,6 +332,8 @@ categorias:
       - no tengo esperanza
       - ya nada tiene sentido
       - nada tiene sentido
+      # A1 (PENDIENTE de revisión): incluye "no le encuentro sentido a nada", antes MEDIUM
+      - regex: '\bno\s+(?:le\s+)?(?:veo|encuentro|hallo)\s+(?:ya\s+)?(?:el\s+|ningun\s+)?sentido\s+a\s+nada\b'
       - la vida no tiene sentido
       - mi vida no tiene sentido
       - ya no tiene sentido vivir
@@ -218,7 +368,6 @@ categorias:
       - ya nada importa
       - nada va a mejorar
       - nada va a cambiar
-      - no le encuentro sentido a nada
       - todo me sale mal
       - no valgo nada
       - siento que no valgo nada

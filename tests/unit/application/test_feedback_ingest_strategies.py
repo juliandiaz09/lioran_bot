@@ -86,7 +86,7 @@ def _ingestor(kb: InMemoryKnowledgeBase) -> IngestDocuments:
 async def test_ingesta_guarda_y_es_recuperable():
     kb = InMemoryKnowledgeBase()
     res = await _ingestor(kb).execute(IngestCommand(tuple(seed_documents())))
-    assert len(res.ingested) == 6 and res.skipped == () and res.total_chunks >= 6
+    assert len(res.ingested) == 7 and res.skipped == () and res.total_chunks >= 7
     assert await kb.exists("tec-respiracion-4-6", "v1")
 
 
@@ -96,7 +96,7 @@ async def test_ingesta_idempotente_por_fuente_y_version():
     cmd = IngestCommand(tuple(seed_documents()))
     await ing.execute(cmd)
     again = await ing.execute(cmd)
-    assert again.ingested == () and len(again.skipped) == 6 and again.total_chunks == 0
+    assert again.ingested == () and len(again.skipped) == 7 and again.total_chunks == 0
 
 
 async def test_nueva_version_reemplaza_a_la_anterior():
