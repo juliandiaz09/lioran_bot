@@ -10,10 +10,13 @@ from fastapi.testclient import TestClient
 
 import chatbot.config.container as container_mod
 from chatbot.adapters.inbound.api.main import create_app
-from chatbot.adapters.outbound.memory.seed import seed_documents
+from chatbot.adapters.outbound.content.markdown_loader import load_content
+from chatbot.adapters.outbound.memory.seed import seed_documents, seed_strategies
 from chatbot.adapters.outbound.persistence.crisis_event_repo import CrisisEventRepository
 from chatbot.adapters.outbound.persistence.supabase_conversation_repo import SupabaseConversationRepository
 from chatbot.adapters.outbound.persistence.supabase_feedback_repo import SupabaseFeedbackRepository
+from chatbot.adapters.outbound.rag.chunker import ParagraphChunker
+from chatbot.adapters.outbound.rag.embedder import HashEmbedder
 from chatbot.adapters.outbound.rag.pgvector_retriever import PgVectorRetriever
 from chatbot.application.dto import (
     AnalysisRecord,
@@ -26,6 +29,7 @@ from chatbot.application.dto import (
     RetrievalQuery,
     SourceRef,
 )
+from chatbot.application.use_cases import IngestDocuments
 from chatbot.config.container import build_container
 from chatbot.config.settings import AppEnv, Settings
 from chatbot.domain.models import (
@@ -360,3 +364,27 @@ def test_ready_http_real_200_con_postgres_y_pgvector(database_url, container):
         r = client.get("/ready")
     assert r.status_code == 200, r.json()
     assert r.json()["checks"]["base_de_datos"] == "ok" and r.json()["checks"]["extension_vector"] == "ok"
+
+
+# ------------------------------------------------------------------ contenido e ingesta (Fase B)
+async def test_el_contenido_del_repo_se_ingiere_y_cada_emocion_recupera(db):
+    root = Path(__file__).resolve().parents[2]
+    catalog_ids = {s.id for s in seed_strategies()}
+    docs = load_content(root / "content", strategy_ids=catalog_ids)
+    embedder = HashEmbedder(384)
+    store = PgVectorRetriever(db, embedder)
+    use_case = IngestDocuments(chunker=ParagraphChunker(), embedder=embedder, store=store)
+
+    first = await use_case.execute(IngestCommand(docs))
+    total = await count(db, "rag_chunks")
+    second = await use_case.execute(IngestCommand(docs))
+
+    assert len(first.ingested) == len(docs) and second.ingested == ()
+    assert await count(db, "rag_chunks") == total
+    for emotion in Emotion:
+        chunks = await store.retrieve(RetrievalQuery("hola", emotion, None, 4))
+        assert chunks and all("PENDIENTE" not in c.texto for c in chunks)
+    for strategy in seed_strategies():
+        emotion = next(iter(strategy.emociones_objetivo))
+        chunks = await store.retrieve(RetrievalQuery("hola", emotion, strategy.id, 4))
+        assert chunks

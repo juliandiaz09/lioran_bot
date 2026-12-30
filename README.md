@@ -11,7 +11,8 @@ Arquitectura hexagonal en Python/FastAPI. Este paquete contiene las **fases 1 a 
 | 4 | Detector de riesgo por reglas (léxico en archivo) y ruta de crisis | ✅ |
 | 5 | Adaptadores **reales** (encoder HF, LLM compatible con OpenAI, embedder + pgvector, Postgres/Supabase) elegibles solo por configuración; `/ready` real; migraciones | ✅ |
 | 6 | Bandido Thompson y `POST /v1/feedback` | ⏭ siguiente |
-| 7–8 | Endpoint de ingesta y catálogo semilla (7); Docker, latencias, README final (8) | pendiente |
+| 7 | Contenido versionado (`content/`), script de ingesta y `POST /v1/rag/documents` | ✅ (contenido sin aprobar) |
+| 8 | Docker, latencias, README final | pendiente |
 
 ## Arranque
 
@@ -25,6 +26,15 @@ uvicorn chatbot.adapters.inbound.api.main:app_factory --factory --reload
 curl localhost:8000/health    # {"status":"ok"}
 curl localhost:8000/ready
 ```
+
+## Contenido del RAG
+
+```bash
+python -m chatbot.scripts.migrate && python -m chatbot.scripts.ingest   # RETRIEVER_BACKEND=pgvector
+```
+
+`POST /v1/rag/documents` (cabecera `X-API-Key` = `ADMIN_API_KEY`) recibe `{"documentos": [...]}`.
+Formato y reglas de aprobación: [`content/README.md`](content/README.md).
 
 ## Calidad (todo debe pasar)
 

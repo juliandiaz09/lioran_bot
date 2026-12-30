@@ -222,6 +222,11 @@ class DocumentType(StrEnum):
     INSTITUCIONAL = "institucional"
 
 
+class DocumentStatus(StrEnum):
+    PENDIENTE = "PENDIENTE"  # sin aprobar: nunca se ingiere en producción
+    APROBADO = "APROBADO"
+
+
 @dataclass(frozen=True, slots=True)
 class CatalogDocument:
     titulo: str
@@ -231,6 +236,7 @@ class CatalogDocument:
     version: str
     emociones_objetivo: frozenset[Emotion] = field(default_factory=frozenset)
     estrategia_id: str | None = None
+    estado: DocumentStatus = DocumentStatus.PENDIENTE
 
 
 @dataclass(frozen=True, slots=True)
@@ -243,3 +249,4 @@ class IngestResult:
     ingested: tuple[str, ...]  # "fuente@version"
     skipped: tuple[str, ...]
     total_chunks: int
+    rejected_pending: tuple[str, ...] = ()  # PENDIENTE y no permitido en este entorno

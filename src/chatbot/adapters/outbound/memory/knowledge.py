@@ -69,6 +69,8 @@ class InMemoryKnowledgeBase:
                 d = ch.document
                 if d.tipo is DocumentType.INSTITUCIONAL:
                     continue
+                if "PENDIENTE" in ch.texto or "[[" in ch.texto:
+                    continue  # sin completar: no ocupa cupo de top_k
                 by_strategy = query.estrategia_id is not None and d.estrategia_id == query.estrategia_id
                 by_emotion = query.emocion is not None and query.emocion in d.emociones_objetivo
                 if d.tipo is DocumentType.TECNICA and query.estrategia_id is not None:

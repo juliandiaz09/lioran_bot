@@ -62,7 +62,7 @@ from chatbot.application.use_cases import (
     ListStrategies,
     RegisterFeedback,
 )
-from chatbot.config.settings import Settings
+from chatbot.config.settings import AppEnv, Settings
 from chatbot.config.templates_loader import load_response_templates
 from chatbot.domain.services import (
     DEFAULT_RULES,
@@ -294,7 +294,12 @@ def build_container(settings: Settings) -> Container:
         register_feedback=RegisterFeedback(
             conversations=conversations, feedback=feedback_repo, selector=selector
         ),
-        ingest_documents=IngestDocuments(chunker=ParagraphChunker(), embedder=embedder, store=knowledge),
+        ingest_documents=IngestDocuments(
+            chunker=ParagraphChunker(),
+            embedder=embedder,
+            store=knowledge,
+            allow_pending=settings.app_env is not AppEnv.PROD,
+        ),
         list_strategies=ListStrategies(catalog=catalog),
         risk_detector=risk_detector,
         templates=templates,

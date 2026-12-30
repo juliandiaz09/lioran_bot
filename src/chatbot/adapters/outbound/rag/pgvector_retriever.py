@@ -53,7 +53,8 @@ def build_retrieval_query(query: RetrievalQuery, embedding: str) -> tuple[str, d
     sql = (
         "SELECT fuente, titulo, texto, tipo, embedding <=> CAST(:q AS vector) AS distancia\n"
         "FROM rag_chunks\n"
-        f"WHERE {' OR '.join(branches)}\n"
+        f"WHERE ({' OR '.join(branches)})\n"
+        "  AND strpos(texto, 'PENDIENTE') = 0 AND strpos(texto, '[[') = 0\n"
         "ORDER BY distancia ASC, id ASC\n"
         "LIMIT :k"
     )
