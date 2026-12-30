@@ -42,6 +42,13 @@ Formato y reglas de aprobación: [`content/README.md`](content/README.md).
 `{"trace_id": "…", "util": true | 1-5, "comentario": "opcional"}`. Responde 404 si el análisis no existe y
 409 si ya se calificó o no sugirió estrategia. Con `STORE_USER_TEXT=false` el comentario no se guarda.
 
+## Seguimiento de crisis
+
+Cada crisis se guarda en `crisis_events` y, si hay `CRISIS_WEBHOOK_URL`, se envía un `POST` con `trace_id`,
+`conversation_id`, `user_ref`, `categorias`, `fuente_riesgo` y `timestamp` (nunca el texto). Va en segundo
+plano con 3 intentos. Si todos fallan queda `atendido = false` y un log `webhook_crisis_fallido`; **no hay
+reenvío automático**. El protocolo de atención lo debe definir Bienestar.
+
 ## Calidad (todo debe pasar)
 
 ```bash

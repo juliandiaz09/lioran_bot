@@ -30,6 +30,7 @@ from chatbot.adapters.outbound.memory.repositories import (
 from chatbot.adapters.outbound.memory.selector import RuleBasedSelector
 from chatbot.adapters.outbound.memory.system import SystemClock, UuidGenerator
 from chatbot.adapters.outbound.persistence.crisis_event_repo import CrisisEventRepository
+from chatbot.adapters.outbound.persistence.crisis_webhook import WebhookCrisisNotifier
 from chatbot.adapters.outbound.persistence.database import Database, SqlDatabase
 from chatbot.adapters.outbound.persistence.supabase_conversation_repo import SupabaseConversationRepository
 from chatbot.adapters.outbound.persistence.supabase_feedback_repo import SupabaseFeedbackRepository
@@ -105,8 +106,11 @@ class Container:
                 await warmup()
 
     async def close(self) -> None:
-        """Cierra el cliente HTTP del LLM y el pool de la BD. Intenta cerrar todo aunque algo falle."""
-        closers = [getattr(self.components.get("llm"), "aclose", None)]
+        """Termina los avisos de crisis y cierra clientes HTTP y BD. Intenta cerrar todo aunque algo falle."""
+        closers = [
+            getattr(self.crisis_events, "aclose", None),
+            getattr(self.components.get("llm"), "aclose", None),
+        ]
         if self.database is not None:
             closers.append(self.database.close)
         for close in closers:
@@ -241,6 +245,15 @@ def _build_repositories(
     )
 
 
+def _with_crisis_webhook(settings: Settings, repository: CrisisEventPort) -> CrisisEventPort:
+    url = settings.crisis_webhook_url.get_secret_value().strip()
+    if url:
+        return WebhookCrisisNotifier(repository, url, timeout_s=settings.crisis_webhook_timeout_s)
+    if settings.app_env is AppEnv.PROD:
+        logger.warning("webhook_crisis_sin_configurar")
+    return repository
+
+
 def build_container(settings: Settings) -> Container:
     fusion = FusionService(
         {ENCODER_MODEL: settings.fusion_weight_encoder, LLM_MODEL: settings.fusion_weight_llm}
@@ -254,7 +267,8 @@ def build_container(settings: Settings) -> Container:
     llm = _build_llm(settings)
     embedder = _build_embedder(settings)
     knowledge = _build_knowledge(settings, database, embedder)
-    conversations, feedback_repo, crisis_events = _build_repositories(settings, database)
+    conversations, feedback_repo, crisis_repo = _build_repositories(settings, database)
+    crisis_events = _with_crisis_webhook(settings, crisis_repo)
     # Fail-fast: sin catálogo válido el servicio no arranca. `seed_strategies` queda solo para pruebas.
     catalog = YamlStrategyCatalog.from_file(settings.strategies_file)
     selector = RuleBasedSelector()

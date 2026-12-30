@@ -46,6 +46,10 @@ class Settings(BaseSettings):
     max_message_length: int = Field(2000, ge=50)
     max_regenerations: int = Field(1, ge=0)
 
+    # Aviso de crisis (vacío = solo se guarda el evento). SecretStr: la URL puede traer un token.
+    crisis_webhook_url: SecretStr = SecretStr("")
+    crisis_webhook_timeout_s: float = Field(5.0, gt=0)
+
     # Configuración declarativa
     secondary_emotions_file: str | None = None
     risk_lexicon_file: str = "config/risk_lexicon.yaml"

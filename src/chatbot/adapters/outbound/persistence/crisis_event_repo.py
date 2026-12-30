@@ -2,7 +2,7 @@
 
 Mantiene el log WARNING estructurado de la Fase 4 (`evento_crisis`) y se escribe ANTES de tocar la BD: si la
 BD falla, el aviso queda al menos en el log. Sin texto del usuario: solo ids seudónimos, categorías y la
-fuente del riesgo. EXTENSIÓN FUTURA (no implementada): avisar a humanos con un webhook (n8n / Bienestar).
+fuente del riesgo. El aviso a humanos lo hace `crisis_webhook.py`, que envuelve a esta clase.
 """
 
 from __future__ import annotations

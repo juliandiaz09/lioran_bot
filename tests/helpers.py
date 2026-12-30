@@ -29,7 +29,7 @@ from chatbot.application.dto import (
     IngestCommand,
     LLMClassification,
 )
-from chatbot.application.ports.outbound import RiskDetectorPort
+from chatbot.application.ports.outbound import CrisisEventPort, RiskDetectorPort
 from chatbot.application.use_cases import AnalyzeAndRespond, IngestDocuments, RegisterFeedback
 from chatbot.config.templates_loader import load_response_templates
 from chatbot.domain.models import Emotion, EmotionDistribution, RiskLevel
@@ -109,6 +109,7 @@ async def make_harness(
     seed_kb: bool = True,
     hour: int = 21,
     risk_detector: RiskDetectorPort | None = None,
+    crisis_events: CrisisEventPort | None = None,
 ) -> Harness:
     encoder = encoder or StubEncoder(fixed=MIEDO)
     llm = llm or FakeLLM(LLMClassification(MIEDO, RiskLevel.NONE, "ok"))
@@ -116,7 +117,7 @@ async def make_harness(
     kb = kb or InMemoryKnowledgeBase()
     selector = selector or RuleBasedSelector()
     feedback_repo = InMemoryFeedbackRepository()
-    crisis_events = InMemoryCrisisEventRepository()
+    crisis_events = crisis_events or InMemoryCrisisEventRepository()
     if seed_kb:
         await IngestDocuments(chunker=ParagraphChunker(), embedder=HashEmbedder(), store=kb).execute(
             IngestCommand(documentos_de_prueba())
