@@ -234,7 +234,11 @@ def _build_repositories(
             SupabaseFeedbackRepository(database, store_user_text=settings.store_user_text),
             CrisisEventRepository(database),
         )
-    return InMemoryConversationRepository(), InMemoryFeedbackRepository(), InMemoryCrisisEventRepository()
+    return (
+        InMemoryConversationRepository(),
+        InMemoryFeedbackRepository(store_user_text=settings.store_user_text),
+        InMemoryCrisisEventRepository(),
+    )
 
 
 def build_container(settings: Settings) -> Container:

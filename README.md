@@ -10,7 +10,7 @@ Arquitectura hexagonal en Python/FastAPI. Este paquete contiene las **fases 1 a 
 | 3 | Puertos, casos de uso y adaptadores falsos: flujo completo funcionando | ✅ |
 | 4 | Detector de riesgo por reglas (léxico en archivo) y ruta de crisis | ✅ |
 | 5 | Adaptadores **reales** (encoder HF, LLM compatible con OpenAI, embedder + pgvector, Postgres/Supabase) elegibles solo por configuración; `/ready` real; migraciones | ✅ |
-| 6 | Bandido Thompson y `POST /v1/feedback` | ⏭ siguiente |
+| 6 | `POST /v1/feedback` ✅ · bandido Thompson (opcional, sin hacer) | ✅ / ⏭ |
 | 7 | Contenido versionado (`content/`), script de ingesta y `POST /v1/rag/documents` | ✅ (contenido sin aprobar) |
 | 8 | Docker, latencias, README final | pendiente |
 
@@ -35,6 +35,12 @@ python -m chatbot.scripts.migrate && python -m chatbot.scripts.ingest   # RETRIE
 
 `POST /v1/rag/documents` (cabecera `X-API-Key` = `ADMIN_API_KEY`) recibe `{"documentos": [...]}`.
 Formato y reglas de aprobación: [`content/README.md`](content/README.md).
+
+## Retroalimentación
+
+`POST /v1/feedback` (cabecera `X-API-Key` = `SERVICE_API_KEY`):
+`{"trace_id": "…", "util": true | 1-5, "comentario": "opcional"}`. Responde 404 si el análisis no existe y
+409 si ya se calificó o no sugirió estrategia. Con `STORE_USER_TEXT=false` el comentario no se guarda.
 
 ## Calidad (todo debe pasar)
 

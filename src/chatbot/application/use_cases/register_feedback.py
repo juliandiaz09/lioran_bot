@@ -43,7 +43,13 @@ class RegisterFeedback:
             util=command.util,
             comentario=command.comentario,
         )
-        await self._feedback.save(command.trace_id, feedback)
+        try:
+            await self._feedback.save(command.trace_id, feedback)
+        except Exception as exc:
+            # Dos peticiones simultáneas pasan `exists`; la base de datos solo acepta una.
+            if await self._feedback.exists(command.trace_id):
+                raise DuplicateFeedback("Ya se registró retroalimentación para ese trace_id") from exc
+            raise
 
         if analysis.bandit_context is not None:
             try:

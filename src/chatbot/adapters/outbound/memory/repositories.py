@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 from chatbot.application.dto import AnalysisRecord, ConversationHistory
 from chatbot.domain.models import Feedback, Message
 
@@ -39,11 +41,14 @@ class InMemoryConversationRepository:
 
 
 class InMemoryFeedbackRepository:
-    def __init__(self) -> None:
+    def __init__(self, *, store_user_text: bool = True) -> None:
         self.items: dict[str, Feedback] = {}
+        self._store_user_text = store_user_text
 
     async def exists(self, trace_id: str) -> bool:
         return trace_id in self.items
 
     async def save(self, trace_id: str, feedback: Feedback) -> None:
+        if not self._store_user_text:
+            feedback = replace(feedback, comentario=None)
         self.items[trace_id] = feedback

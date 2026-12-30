@@ -8,7 +8,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request, Response
 
 from chatbot.adapters.inbound.api.error_handlers import register_error_handlers
-from chatbot.adapters.inbound.api.routers import analyze, health, rag, strategies
+from chatbot.adapters.inbound.api.routers import analyze, feedback, health, rag, strategies
 from chatbot.config.container import Container, build_container
 from chatbot.config.settings import Settings, get_settings
 from chatbot.shared.ids import parse_trace_id
@@ -52,6 +52,7 @@ def create_app(settings: Settings | None = None, container: Container | None = N
     app.include_router(analyze.router)
     app.include_router(strategies.router)
     app.include_router(rag.router)
+    app.include_router(feedback.router)
     return app
 
 
